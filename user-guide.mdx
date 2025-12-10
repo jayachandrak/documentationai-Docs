@@ -1,0 +1,117 @@
+---
+title: User Guide
+description: Step-by-step instructions on creating, editing, and organizing documentation within your space.
+---
+
+## Overview
+
+Welcome to the Jayachandra Sontela Documentation User Guide. You create, edit, and organize your project documentation efficiently in this space. Follow these instructions to build structured docs with MDX, collaborate seamlessly, and keep everything organized.
+
+<Callout kind="tip">
+  Start small: Create your first page using the steps below, then expand with folders and tags.
+</Callout>
+
+## Create Your First Page
+
+Use the dashboard to add new documentation pages quickly.
+
+<Steps>
+  <Step title="Navigate to Pages" icon="file-text">
+    Click the `Pages` tab in the sidebar. Select your space if you manage multiple ones.
+  </Step>
+  <Step title="Add New Page" icon="plus">
+    Hit the `New Page` button. Enter a title like "API Reference" and choose `MDX` format.
+  </Step>
+  <Step title="Add Frontmatter" icon="edit-3">
+    Paste YAML frontmatter at the top:
+
+````mdx
+```yaml
+---
+title: My Page
+description: Page summary here
+---
+```
+````
+
+  </Step>
+  <Step title="Publish" icon="upload">
+    Preview changes, then click `Publish`. Your page appears in the navigation instantly.
+  </Step>
+</Steps>
+
+## Organize Content Effectively
+
+Structure your docs with folders, tags, and hierarchies for easy navigation.
+
+<Columns cols={3}>
+  <Card title="Folders" icon="folder" href="#">
+    Group related pages. Drag and drop to nest them.
+  </Card>
+  <Card title="Tags" icon="tag" href="#">
+    Label pages with `api`, `guide`, `changelog` for filtering.
+  </Card>
+  <Card title="Search" icon="search" href="#">
+    Full-text search across all pages and content.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Organization Tips" default-open="false">
+
+Use a table to plan your structure:
+
+| Section     | Pages                  | Tags          |
+|-------------|------------------------|---------------|
+| Getting Started | Quickstart, Installation | `guide`, `beginner` |
+| API         | Endpoints, Auth       | `api`, `reference` |
+| Changelog   | v1.0, v1.1            | `release`    |
+
+Apply consistent naming like `user-guide.mdx` for files.
+
+</Expandable>
+
+## Collaborate with Your Team
+
+Invite members and manage permissions to work together.
+
+<Tabs>
+  <Tab title="Invite Users" icon="users">
+    Go to `Space Settings` > `Members`. Enter emails and assign roles: `Editor`, `Viewer`, or `Admin`.
+
+    <CodeGroup tabs="CLI,API">
+    ````bash
+    # Using CLI tool
+    jsdoc invite --email team@company.com --role editor
+    ````
+
+    ````javascript
+    // API call
+    await fetch('/api/spaces/invite', {
+      method: 'POST',
+      body: JSON.stringify({ email: 'team@company.com', role: 'editor' })
+    });
+    ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Review Changes" icon="eye">
+    Enable version history. Use `@mentions` like `@john-doe review this section` in comments.
+  </Tab>
+  <Tab title="Merge Conflicts" icon="alert-triangle">
+    <Callout kind="alert">
+      Resolve conflicts by accepting changes or editing manually during merge.
+    </Callout>
+  </Tab>
+</Tabs>
+
+## Workflow Summary
+
+```mermaid
+graph TD
+    A[Start Project] --> B[Create Pages]
+    B --> C[Organize Folders]
+    C --> D[Invite Team]
+    D --> E[Collaborate & Edit]
+    E --> F[Publish Docs]
+```
+
+Follow this flow to maintain clean, collaborative documentation. You now handle page creation, organization, and teamwork in Jayachandra Sontela Documentation. Explore advanced features like custom themes with brand color `#3B82F6` in settings.

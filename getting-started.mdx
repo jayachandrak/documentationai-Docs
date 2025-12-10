@@ -1,0 +1,114 @@
+---
+title: Getting Started
+description: Quick guide to set up your account and create your first documentation space.
+---
+
+## Overview
+
+Welcome to Jayachandra Sontela Documentation. You get a centralized space to organize project docs, API references, and guides. Follow these steps to register, create your first space, and navigate the dashboard. Complete setup takes under 5 minutes.
+
+<Callout kind="tip">
+  Use a strong password during registration. Enable two-factor authentication immediately after signup for added security.
+</Callout>
+
+## Create Your Account
+
+Sign up using your preferred method. Choose from email, Google, or GitHub authentication.
+
+<Tabs>
+  <Tab title="Email" icon="mail">
+    Visit `https://app.jayachandrasontela.com/signup` and enter your details.
+    
+    1. Provide your email and create a password.
+    2. Verify your email via the confirmation link.
+    3. Log in to access the dashboard.
+  </Tab>
+  <Tab title="Google" icon="apple">
+    Click "Sign up with Google" on the login page.
+    
+    Grant permissions for email and profile access. You land directly on the dashboard.
+  </Tab>
+  <Tab title="GitHub" icon="github">
+    Select "Sign up with GitHub".
+    
+    Authorize the app. Your GitHub username becomes your default space name.
+  </Tab>
+</Tabs>
+
+## Set Up Your First Space
+
+Once logged in, create a documentation space for your project.
+
+<Steps>
+  <Step title="Navigate to Spaces" icon="layout">
+    Click the `+ New Space` button in the top-right corner of the dashboard.
+  </Step>
+  <Step title="Configure Space" icon="settings">
+    Enter a name like `my-project-docs`, select visibility (`public` or `private`), and choose a brand color such as `#3B82F6`.
+  </Step>
+  <Step title="Add Content" icon="file-text">
+    Create your first page by clicking `New Page`. Use the MDX editor to add frontmatter and content.
+  </Step>
+</Steps>
+
+For programmatic access, install the CLI and create a space via API.
+
+<CodeGroup tabs="npm,yarn">
+  ```bash
+  npm install -g @jayachandrasontela/cli
+  ```
+  ```bash
+  yarn global add @jayachandrasontela/cli
+  ```
+</CodeGroup>
+
+Authenticate with your token:
+
+```bash
+jsdoc-cli login --token YOUR_API_TOKEN
+jsdoc-cli space create my-project-docs --color "#3B82F6" --public
+```
+
+## Basic Navigation
+
+Explore key areas from the dashboard.
+
+<Columns cols={3}>
+  <Card title="Spaces" icon="layout" href="/docs/spaces">
+    Manage all your documentation spaces. Edit, delete, or duplicate them here.
+  </Card>
+  <Card title="Pages" icon="file-text" href="/docs/pages">
+    Build and organize MDX pages. Use components like `<Steps>` and `<Tabs>` for rich content.
+  </Card>
+  <Card title="Settings" icon="settings" href="/docs/settings">
+    Customize themes, API keys, and integrations. Set `YOUR_API_KEY` for webhooks.
+  </Card>
+</Columns>
+
+```mermaid
+graph TD
+    A[Login] --> B[Dashboard]
+    B --> C[New Space]
+    C --> D[Edit Pages]
+    D --> E[Publish]
+```
+
+## Next Steps
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  
+  **Login fails?**
+  - Clear browser cache and retry.
+  - Check spam for verification emails.
+  
+  **Space creation error?**
+  - Verify your `{API_KEY}` is valid.
+  - Ensure no special characters in space names.
+  
+</Expandable>
+
+You now have a fully functional documentation space. Add more pages, integrate with GitHub, and share with your team. For advanced features like custom domains, see the full docs.
+
+<Callout kind="success">
+  Success! Your first space is ready. Share the public URL with `?space=my-project-docs`.
+</Callout>

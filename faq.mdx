@@ -1,0 +1,211 @@
+---
+title: Frequently Asked Questions
+description: Common questions and answers to help troubleshoot and optimize your documentation experience.
+---
+
+## Common Questions
+
+Use this page to find quick answers to frequent issues with Jayachandra Sontela Documentation. Expand the sections below for detailed solutions.
+
+<ExpandableGroup>
+
+<Expandable title="How do I update the brand color?">
+
+Set your brand color in the site configuration. Locate the theme settings and apply `#3B82F6` for the blue accent.
+
+```tsx
+// config/theme.js
+export default {
+  colors: {
+    brand: '#3B82F6',
+  },
+};
+```
+
+Restart your development server after changes.
+
+</Expandable>
+
+<Expandable title="Why are my pages not rendering?">
+
+Check for MDX parsing errors. Common causes include unescaped special characters like `{` or `<` in prose.
+
+<Callout kind="tip">
+Always wrap variables in backticks: `{API_KEY}`.
+</Callout>
+
+Verify frontmatter has no blank lines.
+
+</Expandable>
+
+<Expandable title="How can I add custom components?">
+
+Create a components directory and import them into your MDX pages. Ensure PascalCase naming.
+
+```javascript
+// components/CustomCard.jsx
+export function CustomCard({ title }) {
+  return <div>{title}</div>;
+}
+```
+
+Use in MDX: `<CustomCard title="Example" />`.
+
+</Expandable>
+
+<Expandable title="What if images don't load?">
+
+Provide `width` and `height` attributes to prevent layout shifts.
+
+<Image
+  src="https://example.com/screenshot.png"
+  alt="Documentation dashboard preview"
+  width="800"
+  height="400"
+/>
+
+Host images on a CDN for faster loads.
+
+</Expandable>
+
+</ExpandableGroup>
+
+## Troubleshooting Workflow
+
+Follow these steps to resolve most documentation issues systematically.
+
+<Steps>
+
+<Step title="Verify Syntax" icon="search">
+
+Scan for parsing errors. Use the development console to check for JSX issues.
+
+```bash
+npm run dev
+```
+
+Look for messages about unexpected tags.
+
+</Step>
+
+<Step title="Clear Cache" icon="trash-2">
+
+Remove build artifacts.
+
+<Tabs>
+  <Tab title="npm">
+
+```bash
+rm -rf .next
+npm run build
+```
+
+  </Tab>
+  <Tab title="Yarn">
+
+```bash
+rm -rf .next
+yarn build
+```
+
+  </Tab>
+</Tabs>
+
+</Step>
+
+<Step title="Test Components" icon="play">
+
+Isolate components in a new page. Copy-paste one by one to identify conflicts.
+
+</Step>
+
+<Step title="Seek Help" icon="help-circle">
+
+Review the resources below if issues persist.
+
+</Step>
+
+</Steps>
+
+## Best Practices
+
+Adopt these habits to maintain high-quality documentation.
+
+<Tabs>
+
+<Tab title="Writing" icon="edit-3">
+
+- Write in active voice: "You configure" not "Configuration is done".
+- Start sections with H2 headings.
+- Use `inline code` for terms like `{variables}`.
+
+</Tab>
+
+<Tab title="Organizing" icon="folder">
+
+- Group related pages in directories.
+- Use Cards for navigation between topics.
+
+<Columns cols={2}>
+
+<Card title="Guides" icon="book-open" href="/docs/guides">
+  Step-by-step instructions.
+</Card>
+
+<Card title="API Reference" icon="code" href="/docs/api">
+  Endpoint details.
+</Card>
+
+</Columns>
+
+</Tab>
+
+<Tab title="Performance" icon="zap">
+
+Minimize nested components. Limit Callouts to 1-2 per section.
+
+<CodeGroup tabs="MDX,JSX">
+
+```mdx
+// Correct: Simple structure
+<Callout kind="info">
+  Tip here.
+</Callout>
+```
+
+```jsx
+// Avoid deep nesting
+<Card>
+  <Columns>
+    <Steps> {/* Limit depth */}
+```
+
+</CodeGroup>
+
+</Tab>
+
+</Tabs>
+
+<Callout kind="success">
+Following these practices ensures your documentation loads `<100ms` and ranks higher in searches.
+</Callout>
+
+## Support Resources
+
+Access these channels for further assistance.
+
+<Columns cols={3}>
+
+<Card title="GitHub Issues" icon="github" href="https://github.com/jayachandrasontela/docs/issues" target="_blank">
+  Report bugs and request features.
+</Card>
+
+<Card title="Community Forum" icon="message-circle" href="https://forum.example.com/docs" target="_blank">
+  Ask questions and share tips.
+</Card>
+
+<Card title="Contact Support" icon="mail" href="mailto:support@jayachandrasontela.com">
+  Direct help for premium users.
+</Card>
+
+</Columns>

@@ -1,0 +1,107 @@
+---
+title: Welcome to Jayachandra Sontela Documentation
+description: An overview of the documentation platform designed for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+Welcome to Jayachandra Sontela Documentation, your centralized platform for organizing and managing all project documentation. You create structured spaces to host guides, API references, changelogs, and more. This platform supports MDX for rich, interactive content with components like tabs, steps, and cards to enhance readability.
+
+The purpose centers on streamlining documentation workflows. You build self-contained pages that scale with your projects, from quickstarts to advanced references. Key benefits include intuitive navigation, version control integration, and customizable themes.
+
+## Key Benefits
+
+Explore the core advantages that make this platform ideal for your needs.
+
+<Columns cols={3}>
+  <Card title="Organized Structure" icon="layout" href="/docs/structure">
+    Maintain hierarchical pages with frontmatter, headings, and components for clear organization.
+  </Card>
+  <Card title="Rich Components" icon="components" href="/docs/components">
+    Use interactive elements like `<Steps>`, `<Tabs>`, and `<Callout>` to engage readers.
+  </Card>
+  <Card title="Easy Collaboration" icon="users" href="/docs/collaboration">
+    Integrate with Git for version control and team reviews.
+  </Card>
+</Columns>
+
+## Getting Started
+
+Follow these steps to set up your first documentation space.
+
+<Steps>
+  <Step title="Create a New Page" icon="file-plus">
+    Navigate to your project root and add a new `.mdx` file, such as `introduction.mdx`.
+
+    Start with YAML frontmatter:
+
+    ```yaml
+    ---
+    title: Your Page Title
+    description: Brief overview here.
+    ---
+    ```
+  </Step>
+  <Step title="Add Content" icon="edit-3">
+    Write in H2 headings and incorporate components. Always start body content with `## Heading`.
+  </Step>
+  <Step title="Preview and Deploy" icon="eye">
+    Use local preview tools or deploy via GitHub Pages for instant access.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Escape special characters like `{variable}` or `<100ms` with backticks in prose to prevent parsing errors.
+</Callout>
+
+## Navigation Guide
+
+Access content efficiently across different user journeys.
+
+<Tabs>
+  <Tab title="New Users" icon="user-plus">
+    Begin with the sidebar for overview pages. Search for specific topics using the global search bar.
+  </Tab>
+  <Tab title="Developers" icon="code">
+    Dive into API sections with `<Request>` and `<Response>` components for code examples.
+
+    ```javascript
+    const response = await fetch('https://api.example.com/users', {
+      headers: { 'Authorization': 'Bearer YOUR_TOKEN' }
+    });
+    ```
+  </Tab>
+  <Tab title="Admins" icon="settings">
+    Manage spaces via the dashboard. Customize with brand colors like `#3B82F6`.
+  </Tab>
+</Tabs>
+
+## Advanced Features
+
+<Expandable title="Customization Options" default-open="false">
+
+Enhance your docs with multi-language support.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Embed docs widget
+import DocsWidget from '@jayachandra/docs-widget';
+<DocsWidget apiKey="YOUR_API_KEY" theme="#3B82F6" />
+```
+```python
+# Python integration example
+import requests
+response = requests.get('https://docs.jayachandra.com/api/spaces')
+print(response.json())
+```
+</CodeGroup>
+
+</Expandable>
+
+| Feature | Description | Benefit |
+|---------|-------------|---------|
+| MDX Components | Interactive tabs, steps, cards | Improves user engagement |
+| Search | Full-text across pages | Quick topic discovery |
+| Themes | Custom colors and icons | Brand alignment |
+
+This platform empowers you to deliver professional documentation that grows with your projects. Start building today.

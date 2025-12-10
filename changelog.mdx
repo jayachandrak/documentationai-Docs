@@ -1,0 +1,165 @@
+---
+title: Changelog
+description: History of updates and new features released for the platform.
+---
+
+## Overview
+
+Jayachandra Sontela Documentation tracks all releases here. You find detailed notes on new features, improvements, bug fixes, and breaking changes. Review this changelog before upgrading to ensure smooth transitions.
+
+<Callout kind="info">
+  Subscribe to RSS feed or GitHub notifications to stay informed about new releases.
+</Callout>
+
+## Recent Releases
+
+Review the latest updates below. Each release includes semantic versioning with clear sections for changes.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration editing for documentation pages
+- Introduced custom brand color picker (`#3B82F6` default) in settings
+- New search indexing for faster page discovery
+
+## Improvements
+
+- Enhanced MDX parsing speed by 40% for large docs
+- Better mobile responsiveness in navigation sidebar
+
+## Bug Fixes
+
+- Fixed YAML frontmatter parsing errors with blank lines
+- Resolved image loading issues in dark mode
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated Mermaid diagram support via code blocks
+- Added `<Update>` component for changelog entries
+
+## Improvements
+
+- Optimized component rendering for 20% faster load times
+- Improved accessibility with better alt text handling
+
+## Bug Fixes
+
+- Corrected JSX escaping for `{` and `}` in prose text
+- Fixed heading hierarchy enforcement (no H1 in body)
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## New Features
+
+- Core MDX documentation engine with 15+ components
+- YAML frontmatter validation and auto-parsing
+- Built-in components: `<Callout>`, `<Steps>`, `<Tabs>`
+
+## Breaking Changes
+
+- Removed legacy H1 support; use frontmatter for titles
+- Updated attribute syntax to require double quotes only
+
+## Initial Setup
+
+- Full component library activation
+- Default theme with brand color `#3B82F6`
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade your documentation site safely.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+
+    Create a full backup before proceeding.
+
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm run backup
+      ```
+      ```bash
+      yarn backup
+      ```
+    </CodeGroup>
+
+  </Step>
+  <Step title="Update Dependencies" icon="package">
+
+    Install the latest version.
+
+    <Tabs>
+      <Tab title="Node.js" icon="nodejs">
+        ```bash
+        npm install jayachandra-docs@latest
+        ```
+      </Tab>
+      <Tab title="pnpm" icon="package">
+        ```bash
+        pnpm add jayachandra-docs@latest
+        ```
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step title="Run Migrations" icon="git-merge">
+
+    Apply any database or config migrations.
+
+    ```bash
+    npm run migrate
+    ```
+
+  </Step>
+  <Step title="Test Components" icon="test-tube">
+
+    Verify key components like `<Update>` and `<Callout>` render correctly.
+
+  </Step>
+</Steps>
+
+<Callout kind="warning" default-open="true">
+  For v1.2.0, update all `{variable}` references to use backticks in prose to prevent parsing errors.
+</Callout>
+
+## Version Summary
+
+| Version | Date       | Key Changes                  |
+|---------|------------|------------------------------|
+| v1.2.0  | 2024-10-15 | Collaboration, search        |
+| v1.1.0  | 2024-09-20 | Mermaid, accessibility       |
+| v1.0.0  | 2024-08-10 | Core engine, components      |
+
+<Expandable title="Detailed Migration Guide" default-open="false">
+
+For breaking changes in v1.0.0, replace H1 headings:
+
+```diff
+- # Old Title
++ ## New Section Title
+```
+
+Update attributes to double quotes:
+
+```jsx
+// Before
+<Card title='Single' />
+
+// After
+<Card title="Double" />
+```
+
+</Expandable>
+
+## Contribution Guidelines
+
+Submit pull requests for new features. You test changes against the component rules before merging. Focus on parsing error prevention and diverse component usage.

@@ -1,0 +1,146 @@
+---
+title: Configuration and Customization
+description: How to personalize your documentation space with settings and branding options.
+---
+
+## Overview
+
+Personalize your Jayachandra Sontela Documentation space by configuring branding, managing permissions, and setting up export options. Access these settings from the admin dashboard to match your project's identity and control access.
+
+<Columns cols={3}>
+  <Card title="Branding" icon="palette" href="#branding-setup">
+    Customize colors, logos, and themes to reflect your brand.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#permission-management">
+    Control who can view, edit, or manage your documentation.
+  </Card>
+  <Card title="Exports" icon="download" href="#export-options">
+    Export content in multiple formats for sharing or backups.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Save changes after each configuration section to apply updates immediately.
+</Callout>
+
+## Branding Setup
+
+Set up your branding to align with the Jayachandra Sontela Documentation style. Use the brand color `#3B82F6` as a starting point for primary elements.
+
+<Steps>
+  <Step title="Access Branding Panel" icon="settings">
+    Navigate to **Admin > Branding** in the dashboard.
+  </Step>
+  <Step title="Upload Logo" icon="upload">
+    Select your logo file (PNG or SVG, max 2MB). Recommended size: 200x50px.
+  </Step>
+  <Step title="Set Colors" icon="palette">
+    Enter your primary color as `#3B82F6` and secondary colors.
+  </Step>
+  <Step title="Preview and Save" icon="check-circle">
+    Preview changes live, then click **Save Branding**.
+  </Step>
+</Steps>
+
+Configure theme settings in a JSON file for advanced customization.
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+  {
+    "theme": {
+      "primaryColor": "#3B82F6",
+      "logoUrl": "https://your-domain.com/logo.png",
+      "favicon": "https://your-domain.com/favicon.ico"
+    }
+  }
+  ```
+  ```yaml
+  theme:
+    primaryColor: "#3B82F6"
+    logoUrl: "https://your-domain.com/logo.png"
+    favicon: "https://your-domain.com/favicon.ico"
+  ```
+</CodeGroup>
+
+## Permission Management
+
+Manage user permissions to secure your documentation space. Define roles for viewers, editors, and admins.
+
+<Tabs>
+  <Tab title="Viewer" icon="eye">
+    Viewers access published pages only.
+    
+    | Permission | Allowed |
+    |------------|---------|
+    | Read      | Yes    |
+    | Edit      | No     |
+    | Delete    | No     |
+  </Tab>
+  <Tab title="Editor" icon="edit-3">
+    Editors modify content but cannot manage users.
+    
+    | Permission | Allowed |
+    |------------|---------|
+    | Read      | Yes    |
+    | Edit      | Yes    |
+    | Delete    | No     |
+  </Tab>
+  <Tab title="Admin" icon="shield">
+    Admins handle all actions, including user management.
+    
+    | Permission | Allowed |
+    |------------|---------|
+    | Read      | Yes    |
+    | Edit      | Yes    |
+    | Delete    | Yes    |
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Permission Rules" default-open="false">
+  Use role-based access control (RBAC) with custom rules in your config.
+  
+  ```javascript
+  const permissions = {
+    roles: {
+      viewer: ['read'],
+      editor: ['read', 'write'],
+      admin: ['read', 'write', 'delete', 'manage']
+    }
+  };
+  ```
+</Expandable>
+
+## Export Options
+
+Export your documentation for backups or external use. Choose formats like PDF, HTML, or Markdown.
+
+<Callout kind="info">
+  Exports include all published pages. Drafts require manual inclusion.
+</Callout>
+
+| Format   | Use Case                  | File Size Estimate |
+|----------|---------------------------|--------------------|
+| PDF     | Printing, sharing        | Medium            |
+| HTML    | Web deployment           | Small             |
+| Markdown| Version control, editing | Smallest          |
+
+To automate exports, add a script:
+
+```bash
+# Export to Markdown
+npx docs-export --format=md --output=./exports --token=YOUR_TOKEN
+```
+
+Customize export paths in settings:
+
+```json
+{
+  "exports": {
+    "path": "./docs/exported",
+    "formats": ["pdf", "html", "md"],
+    "includeDrafts": false
+  }
+}
+```
+
+These configurations ensure your documentation space fits your workflow perfectly. Test changes in a preview mode before going live.
